@@ -1,0 +1,23 @@
+move_base:
+  # 恢复行为链（按顺序执行）
+  recovery_behaviors:
+    - name: conservative_reset        # 第一步：保守清除
+      type: clear_costmap_recovery/ClearCostmapRecovery
+    - name: rotate_recovery           # 第二步：尝试旋转
+      type: rotate_recovery/RotateRecovery
+    - name: aggressive_reset          # 第三步：激进清除
+      type: clear_costmap_recovery/ClearCostmapRecovery
+
+  # 恢复行为相关阈值
+  conservative_reset_dist: 3.0   # 第一步只清除3m内的障碍
+  clearing_rotation_allowed: true
+  recovery_behavior_enabled: true
+
+  # 规划失败重试次数（避免过早放弃）
+  max_planning_retries: 3
+
+  conservative_reset:
+    reset_distance: 3.0  # 清除距离机器人3m以外的障碍
+
+  aggressive_reset:
+    reset_distance: 0.0  # 清除所有障碍（最激进）

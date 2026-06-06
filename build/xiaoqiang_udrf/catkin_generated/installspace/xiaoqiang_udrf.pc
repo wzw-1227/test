@@ -1,0 +1,8 @@
+prefix=/home/yang/wzw/ct_ws/install
+
+Name: xiaoqiang_udrf
+Description: Description of xiaoqiang_udrf
+Version: 1.0.0
+Cflags: 
+Libs: -L${prefix}/lib 
+Requires: 

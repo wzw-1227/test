@@ -1,0 +1,189 @@
+<?xml version="1.0"?>
+<robot name="xiaoqiang" xmlns:xacro="http://wiki.ros.org/xacro">
+
+    <xacro:property name="lidar_x" value="0.20"/>
+    <xacro:property name="base_footprint_radius" value="0.001" />
+    <xacro:property name="earth_space" value="0.05" /> <!-- 离地间距 -->
+    <xacro:property name="base_size_x" value="0.54"/>
+    <xacro:property name="base_size_y" value="0.48"/>
+    <xacro:property name="base_size_z" value="0.26"/>
+    <xacro:property name="base_mass" value="40.0"/>
+    <xacro:property name="wheel_mass" value="10.0"/>
+    <xacro:property name="wheel_radius" value="0.1"/>
+    <xacro:property name="wheel_length" value="0.06"/>
+    <!-- 定义底盘 -->
+    <link name="base_footprint">
+      <visual>
+        <geometry>
+          <sphere radius="${base_footprint_radius}" />
+        </geometry>
+      </visual>
+    </link>
+    <!-- 定义车底座 -->
+    <link name="base_link">
+        <!-- 外观 -->
+        <visual>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <box size="${base_size_x} ${base_size_y} ${base_size_z}"/>
+            </geometry>
+            <material name="white">
+                <color rgba="1 1 1 1"/>
+            </material>
+        </visual>
+        <!-- 碰撞属性 -->
+        <collision>
+            <origin xyz="0 0 0" rpy="0 0 0" />
+            <geometry>
+                <box size="${base_size_x} ${base_size_y} ${base_size_z}"/>
+            </geometry>
+        </collision>
+        <!-- 惯性属性 -->
+        <inertial>
+            <mass value="${base_mass}"/>
+            <origin xyz="${base_size_x/2} 0 0" rpy="0 0 0"/>
+            <inertia ixx="${base_mass*(base_size_z*base_size_z + base_size_x*base_size_x)/12}" ixy = "0" ixz = "0"
+                     iyy="${base_mass*(base_size_y*base_size_y + base_size_x*base_size_x)/12}" iyz= "0"
+                     izz="${base_mass*(base_size_y*base_size_y + base_size_z*base_size_z)/12}" />
+        </inertial>
+    </link>
+
+    <joint name="base_to_foot_joint" type="fixed">
+      <parent link="base_footprint" />
+      <child link="base_link" />
+      <origin xyz="0 0 ${earth_space + base_size_z / 2 }" />
+    </joint>
+
+    <link name="left_wheel_link">
+        <visual>
+            <origin xyz="0 0 0" rpy="-1.5707963 0 0" />
+            <geometry>
+                <cylinder radius="${wheel_radius}" length="${wheel_length}"/>
+            </geometry>
+            <material name="Black">
+                <color rgba="0 0 0 1"/>
+            </material>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="-1.5707963 0 0" />
+            <geometry>
+                <cylinder radius="${wheel_radius}" length="${wheel_length}"/>
+            </geometry>
+        </collision>
+        <inertial>
+            <mass value="${wheel_mass}"/>
+            <origin xyz="0 0 0" rpy="-1.5707963 0 0"/>
+            <inertia ixx="${wheel_mass*(3*wheel_radius*wheel_radius+wheel_length*wheel_length)/12}" ixy = "0" ixz = "0"
+                iyy="${wheel_mass*(3*wheel_radius*wheel_radius+wheel_length*wheel_length)/12}" iyz = "0"
+                izz="${wheel_mass*wheel_radius*wheel_radius/2}" />
+        </inertial>
+    </link>
+
+    <!-- 左后轮驱动 -->
+    <joint name="rot1" type="continuous">
+        <origin xyz="0 ${base_size_y/2 + wheel_length/2} ${ -1 * base_size_z /2 + wheel_radius/2}" rpy="0 0 0"/>
+        <parent link="base_link"/>
+        <child link="left_wheel_link"/>
+        <axis xyz="0 1 0"/>
+    </joint>
+
+    <link name="right_wheel_link">
+        <visual>
+            <origin xyz="0 0 0" rpy="1.5707963 0 0" />
+            <geometry>
+                <cylinder radius="${wheel_radius}" length="${wheel_length}"/>
+            </geometry>
+            <material name="Black">
+                <color rgba="0 0 0 1"/>
+            </material>
+        </visual>
+        <collision>
+            <origin xyz="0 0 0" rpy="1.5707963 0 0" />
+            <geometry>
+                <cylinder radius="${wheel_radius}" length="${wheel_length}"/>
+            </geometry>
+        </collision>
+        <inertial>
+            <mass value="${wheel_mass}"/>
+            <origin xyz="0 0 0" rpy="1.5707963 0 0" />
+            <inertia ixx="${wheel_mass*(3*wheel_radius*wheel_radius+wheel_length*wheel_length)/12}" ixy = "0" ixz = "0"
+                iyy="${wheel_mass*(3*wheel_radius*wheel_radius+wheel_length*wheel_length)/12}" iyz = "0"
+                izz="${wheel_mass*wheel_radius*wheel_radius/2}" />
+        </inertial>
+    </link>
+
+    <!-- 右后轮驱动 -->
+    <joint name="rot2" type="continuous">
+        <origin xyz="0 ${-1*(base_size_y/2 + wheel_length/2)} ${ -1 * base_size_z /2 + wheel_radius/2}" rpy="0 0 0"/>
+        <parent link="base_link"/>
+        <child link="right_wheel_link"/>
+        <axis xyz="0 1 0"/>
+    </joint>
+
+  <xacro:property name="support_wheel_radius" value="0.025" />
+  <xacro:property name="support_wheel_mass" value="10.0" />
+  <xacro:property name="support_wheel_x" value="0.22" />
+  <link name="front_support_wheel">
+    <visual>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+            <sphere radius="${support_wheel_radius}" />
+        </geometry>
+        <material name="Red">
+            <color rgba="1 0 0 1"/>
+        </material>
+    </visual>
+    <collision>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+            <sphere radius="${support_wheel_radius}" />
+        </geometry>
+    </collision>
+    <inertial>
+        <mass value="${support_wheel_mass}"/>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <inertia ixx="${2*support_wheel_mass*support_wheel_radius*support_wheel_radius/5}" ixy="0" ixz="0"
+            iyy="${2*support_wheel_mass*support_wheel_radius*support_wheel_radius/5}" iyz="0" 
+            izz="${2*support_wheel_mass*support_wheel_radius*support_wheel_radius/5}" />
+    </inertial>
+  </link>
+  <joint name="rot3" type="continuous">
+    <origin xyz="${support_wheel_x} 0 ${-1 * (base_size_z /2 + support_wheel_radius)}" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="front_support_wheel" />
+    <axis xyz="1 1 1" />
+  </joint>
+
+  <link name="back_support_wheel">
+    <visual>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+            <sphere radius="${support_wheel_radius}" />
+        </geometry>
+        <material name="Red">
+            <color rgba="1 0 0 1"/>
+        </material>
+    </visual>
+    <collision>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+            <sphere radius="${support_wheel_radius}" />
+        </geometry>
+    </collision>
+    <inertial>
+        <mass value="${support_wheel_mass}"/>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <inertia ixx="${2*support_wheel_mass*support_wheel_radius*support_wheel_radius/5}" ixy="0" ixz="0"
+            iyy="${2*support_wheel_mass*support_wheel_radius*support_wheel_radius/5}" iyz="0" 
+            izz="${2*support_wheel_mass*support_wheel_radius*support_wheel_radius/5}" />
+    </inertial>
+  </link>
+  <joint name="rot4" type="continuous">
+    <origin xyz="${-support_wheel_x} 0 ${-1 * (base_size_z /2 + support_wheel_radius)}" rpy="0 0 0" />
+    <parent link="base_link" />
+    <child link="back_support_wheel" />
+    <axis xyz="1 1 1" />
+  </joint>
+
+
+</robot>

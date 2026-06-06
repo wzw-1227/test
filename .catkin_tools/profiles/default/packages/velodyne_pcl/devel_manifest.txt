@@ -1,0 +1,4 @@
+velodyne/velodyne_pcl
+/home/yang/wzw/ct_ws/devel/.private/velodyne_pcl/share/velodyne_pcl/cmake/velodyne_pclConfig-version.cmake /home/yang/wzw/ct_ws/devel/share/velodyne_pcl/cmake/velodyne_pclConfig-version.cmake
+/home/yang/wzw/ct_ws/devel/.private/velodyne_pcl/share/velodyne_pcl/cmake/velodyne_pclConfig.cmake /home/yang/wzw/ct_ws/devel/share/velodyne_pcl/cmake/velodyne_pclConfig.cmake
+/home/yang/wzw/ct_ws/devel/.private/velodyne_pcl/lib/pkgconfig/velodyne_pcl.pc /home/yang/wzw/ct_ws/devel/lib/pkgconfig/velodyne_pcl.pc

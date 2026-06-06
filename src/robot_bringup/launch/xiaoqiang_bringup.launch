@@ -1,0 +1,103 @@
+<launch>
+  <arg name="gazebo_use" default="true"/>
+  <arg name="car_use" default="false"/>
+
+  <!--一键保存地图节点 -->
+  <node name="save_stop_node" pkg="robot_bringup" type="save_map.py" output="screen">
+    <param name="map_path" value="$(find robot_bringup)/maps/mymap"/>
+  </node>
+
+  <!--加载赤兔urdf模型--> 
+  <include file="$(find xiaoqiang_udrf)/launch/get_model.launch" >
+    <arg name="gazebo_use" value="$(arg gazebo_use)" />
+    <arg name="car_use" value="$(arg car_use)" />
+  </include>
+ <!--                                 实车用                                   -->
+  <group if="$(arg car_use)">
+    <!--电机驱动-->
+    <include file="$(find xqserial_server)/launch/xqserial.launch" />
+    <!--激光雷达驱动-->
+    <include file="$(find velodyne_pointcloud)/launch/VLP16_points.launch"/>
+    <!-- 运行imu_N100文件 -->
+    <include file="$(find fdilink_ahrs)/launch/use_imu.launch"/>
+    <!-- 运行lio_slam文件 -->
+    <include file="$(find lio_sam)/launch/run.launch"/>
+    <!-- 运行雷达3d-2d文件 -->
+    <include file="$(find pointcloud_to_laserscan)/launch/velodyne_3d_2d.launch" />  
+    <!-- 运行点云3d-2d文件 -->
+    <!-- <include file="$(find octomap_server)/launch/octomap_server.launch"/>   -->
+  </group>
+
+  <!--                                 gazebo 仿真用                                   -->
+  <group if="$(arg gazebo_use)">
+    <!--模型车的起点放置位置-->
+    <arg name="x_pos" default="0"/>
+    <arg name="y_pos" default="0"/>
+    <arg name="z_pos" default="0"/>
+    <arg name="R_pos" default="0"/>
+    <arg name="P_pos" default="0"/>
+    <arg name="Y_pos" default="0"/>
+    <!-- 将模型添加到 Gazebo 中 -->
+    <arg name="paused" default="true"/>
+    <arg name="use_sim_time" default="true"/>
+    <arg name="gui" default="true"/>
+    <arg name="headless" default="false"/>
+    <arg name="debug" default="false"/>
+    <!-- 运行gazebo仿真环境 -->
+    <include file="$(find gazebo_ros)/launch/empty_world.launch">   
+        <arg name="world_name" value="$(find robot_bringup)/config/car_world.world"/> 
+        <arg name="debug" value="$(arg debug)" />
+        <arg name="gui" value="$(arg gui)" />
+        <arg name="paused" value="$(arg paused)"/>
+        <arg name="use_sim_time" value="$(arg use_sim_time)"/>
+        <arg name="headless" value="$(arg headless)"/>
+    </include>
+
+    <node name="spawn_my_robot" pkg="gazebo_ros" type="spawn_model" args="-urdf -param robot_description -model xiaoqiang -x $(arg x_pos) -y $(arg y_pos) -z $(arg z_pos) -R $(arg R_pos) -P $(arg P_pos) -Y $(arg Y_pos)" /> 
+
+    <node pkg="tf2_ros" type="static_transform_publisher" name="map2odom"
+          args="0 0 0  0 0 0  map odom_combined" />
+
+    <node pkg="robot_pose_ekf" type="robot_pose_ekf" name="robot_pose_ekf">
+        <!-- 基础参数 -->
+        <param name="freq" value="30.0"/>                <!-- 滤波器运行频率 -->
+        <param name="sensor_timeout" value="1.0"/>       <!-- 传感器超时时间(秒) -->
+        <param name="publish_tf" value="true"/>          <!-- 是否发布tf变换 -->
+        
+        <!-- 启用/禁用传感器输入 -->
+        <param name="odom_used" value="true"/>           <!-- 启用里程计 -->
+        <param name="imu_used" value="true"/>            <!-- 启用IMU -->
+        <param name="vo_used" value="false"/>            <!-- 禁用视觉里程计 -->
+        
+        <remap from="imu_data" to="imu"/>
+    </node>
+    
+    <node pkg="nodelet" type="nodelet" name="pcl_manager" args="manager" output="screen"/>
+    <node pkg="nodelet" type="nodelet" name="voxel_grid" args="load pcl/VoxelGrid pcl_manager" output="screen">
+        <!-- 输入：原始RealSense点云 -->
+        <remap from="~input" to="/d435/depth/color/points"/>
+        <!-- 输出：降采样后的点云 -->
+        <remap from="~output" to="/d435/depth/color/points_downsampled"/>
+        <!-- VoxelGrid 参数 -->
+        <rosparam>
+            leaf_size: 0.05              # 体素大小（米）
+            filter_field_name: z         # 可选:按Z轴滤波
+            filter_limit_min: -100.0     # Z轴范围下限
+            filter_limit_max: 100.0      # Z轴范围上限
+            filter_limit_negative: False # 是否保留范围外的点
+        </rosparam>
+    </node>
+
+    <include file="$(find pointcloud_to_laserscan)/launch/realsen_3d_2d.launch" />  
+
+    <include file="$(find octomap_server)/launch/octomap_server.launch"/>  
+
+    <include file="$(find learning_navigation)/launch/move_base.launch"/>  
+
+    <include file="$(find explore_lite)/launch/explore.launch"/> 
+
+  </group>
+
+  <!--rviz可视化-->
+  <node pkg="rviz" type="rviz" name="rviz" args="-d $(find learning_navigation)/config/xm.rviz"/>
+</launch>

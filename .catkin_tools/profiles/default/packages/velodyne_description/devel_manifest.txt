@@ -1,0 +1,4 @@
+velodyne/velodyne_description
+/home/yang/wzw/ct_ws/devel/.private/velodyne_description/share/velodyne_description/cmake/velodyne_descriptionConfig.cmake /home/yang/wzw/ct_ws/devel/share/velodyne_description/cmake/velodyne_descriptionConfig.cmake
+/home/yang/wzw/ct_ws/devel/.private/velodyne_description/share/velodyne_description/cmake/velodyne_descriptionConfig-version.cmake /home/yang/wzw/ct_ws/devel/share/velodyne_description/cmake/velodyne_descriptionConfig-version.cmake
+/home/yang/wzw/ct_ws/devel/.private/velodyne_description/lib/pkgconfig/velodyne_description.pc /home/yang/wzw/ct_ws/devel/lib/pkgconfig/velodyne_description.pc

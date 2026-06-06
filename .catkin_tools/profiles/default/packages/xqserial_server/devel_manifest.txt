@@ -1,0 +1,5 @@
+xqserial_server
+/home/yang/wzw/ct_ws/devel/.private/xqserial_server/share/xqserial_server/cmake/xqserial_serverConfig.cmake /home/yang/wzw/ct_ws/devel/share/xqserial_server/cmake/xqserial_serverConfig.cmake
+/home/yang/wzw/ct_ws/devel/.private/xqserial_server/share/xqserial_server/cmake/xqserial_serverConfig-version.cmake /home/yang/wzw/ct_ws/devel/share/xqserial_server/cmake/xqserial_serverConfig-version.cmake
+/home/yang/wzw/ct_ws/devel/.private/xqserial_server/lib/xqserial_server/xqserial_server /home/yang/wzw/ct_ws/devel/lib/xqserial_server/xqserial_server
+/home/yang/wzw/ct_ws/devel/.private/xqserial_server/lib/pkgconfig/xqserial_server.pc /home/yang/wzw/ct_ws/devel/lib/pkgconfig/xqserial_server.pc

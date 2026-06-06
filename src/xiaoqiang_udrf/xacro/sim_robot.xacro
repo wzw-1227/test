@@ -1,0 +1,462 @@
+<?xml version="1.0"?>
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot
+  name="sim_robot">
+  <link
+    name="base_footprint">
+    <inertial>
+      <origin
+        xyz="0.0323128222209683 0.00021104070399374 0.135190128194843"
+        rpy="0 0 0" />
+      <mass
+        value="0" />
+      <inertia
+        ixx="0.00441950977064181"
+        ixy="-1.23337682666994E-05"
+        ixz="1.14264976500635E-05"
+        iyy="0.00456289723760937"
+        iyz="-1.15933075389336E-07"
+        izz="0.00577484471574135" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://xiaoqiang_udrf/meshes/base_footprint.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.850980392156863 0.850980392156863 0.850980392156863 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://xiaoqiang_udrf/meshes/base_footprint.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link
+    name="base_link">
+    <inertial>
+      <origin
+        xyz="0.0323128222209683 0.000211040703993297 0.105190128194843"
+        rpy="0 0 0" />
+      <mass
+        value="3.58213645154625" />
+      <inertia
+        ixx="0.00441950977064181"
+        ixy="-1.23337682666975E-05"
+        ixz="1.14264976500636E-05"
+        iyy="0.00456289723760937"
+        iyz="-1.15933075389385E-07"
+        izz="0.00577484471574135" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://xiaoqiang_udrf/meshes/base_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.850980392156863 0.850980392156863 0.850980392156863 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://xiaoqiang_udrf/meshes/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  
+  <link name="controller_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <mass value="0.05" />
+      <inertia ixx="0.0001" ixy="0.0" ixz="0.0" iyy="0.0001" iyz="0.0" izz="0.0001" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.06 0.04 0.03"/>
+      </geometry>
+      <material name="blue">
+        <color rgba="0.2 0.5 0.8 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="controller_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="controller_link"/>
+    <origin xyz="-0.08 0 0.12" rpy="0 0 0"/>
+  </joint>
+    
+  <joint
+    name="base_link_joint"
+    type="fixed">
+    <origin
+      xyz="0 0 0.03"
+      rpy="0 0 0" />
+    <parent
+      link="base_footprint" />
+    <child
+      link="base_link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="wheel_r_link">
+    <inertial>
+      <origin
+        xyz="0.000111516195218944 -0.00404482118718145 -1.23925298205207E-05"
+        rpy="0 0 0" />
+      <mass
+        value="0.137785367738072" />
+      <inertia
+        ixx="6.44888545479186E-05"
+        ixy="1.46483421095473E-07"
+        ixz="-3.78890067037743E-08"
+        iyy="0.000119336057419795"
+        iyz="-2.21425949385122E-08"
+        izz="6.42049945477516E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://xiaoqiang_udrf/meshes/wheel_r_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.898039215686275 0.92156862745098 0.929411764705882 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://xiaoqiang_udrf/meshes/wheel_r_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="wheel_r_link_joint"
+    type="continuous">
+    <origin
+      xyz="0.073374 -0.0806 0.016501"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="wheel_r_link" />
+    <axis
+      xyz="0 1 0" />
+  </joint>
+  <link
+    name="wheel_l_link">
+    <inertial>
+      <origin
+        xyz="0.000114738995717456 0.00404482118717989 -1.49492501712589E-05"
+        rpy="0 0 0" />
+      <mass
+        value="0.137785367738076" />
+      <inertia
+        ixx="6.44845612894706E-05"
+        ixy="-1.46119626489965E-07"
+        ixz="-3.88919092149103E-08"
+        iyy="0.0001193360574198"
+        iyz="2.18539884714558E-08"
+        izz="6.42092878062055E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://xiaoqiang_udrf/meshes/wheel_l_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.298039215686275 0.298039215686275 0.298039215686275 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://xiaoqiang_udrf/meshes/wheel_l_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="wheel_l_link_joint"
+    type="continuous">
+    <origin
+      xyz="0.073374 0.0806 0.016501"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="wheel_l_link" />
+    <axis
+      xyz="0 1 0" />
+  </joint>
+  <link
+    name="camera_link">
+    <inertial>
+      <origin
+        xyz="-0.0168871752766343 -2.78833224572061E-05 -0.0126215020551008"
+        rpy="0 0 0" />
+      <mass
+        value="1.26468230394695" />
+      <inertia
+        ixx="0.000114490032748168"
+        ixy="-4.05577592854493E-08"
+        ixz="1.13413794535218E-05"
+        iyy="0.000770461064639394"
+        iyz="2.05555067971746E-07"
+        izz="0.000762556111190827" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://xiaoqiang_udrf/meshes/camera_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0 1 0 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://xiaoqiang_udrf/meshes/camera_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="camera_link_joint"
+    type="fixed">
+    <origin
+      xyz="0.104 -0.018 0.04"
+      rpy="-1.5708 0 -1.5708" />
+    <parent
+      link="base_link" />
+    <child
+      link="camera_link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="imu_link">
+    <inertial>
+      <origin
+        xyz="0.0087096454823071 -0.00403533574577336 -0.0164116568003023"
+        rpy="0 0 0" />
+      <mass
+        value="2.68927410364091" />
+      <inertia
+        ixx="0.0427599908077662"
+        ixy="1.21907050702514E-06"
+        ixz="0.0013459029849798"
+        iyy="0.037784128017609"
+        iyz="-0.000295191932723329"
+        izz="0.023495276244999" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://xiaoqiang_udrf/meshes/imu_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.627450980392157 0.627450980392157 0.627450980392157 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://xiaoqiang_udrf/meshes/imu_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="imu_link_joint"
+    type="fixed">
+    <origin
+      xyz="-0.001825 0.0048 0.1416"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="imu_link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="wheel_b_u1_link">
+    <inertial>
+      <origin
+        xyz="-0.00375443624418874 -0.00194373747169992 -0.0102619310681368"
+        rpy="0 0 0" />
+      <mass
+        value="0.00967679294593792" />
+      <inertia
+        ixx="1.08455381716115E-06"
+        ixy="-1.71761556888609E-11"
+        ixz="-1.58386565222541E-07"
+        iyy="8.36088810041565E-07"
+        iyz="-7.16533868049423E-11"
+        izz="8.57746041296466E-07" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://xiaoqiang_udrf/meshes/wheel_b_u1_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 0.882352941176471 0.764705882352941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://xiaoqiang_udrf/meshes/wheel_b_u1_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="wheel_b_u1_link_joint"
+    type="continuous">
+    <origin
+      xyz="-0.099 0 0.0005"
+      rpy="0 0 -9.6675E-05" />
+    <parent
+      link="base_link" />
+    <child
+      link="wheel_b_u1_link" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="0"
+      upper="0"
+      effort="0"
+      velocity="0" />
+  </joint>
+  <link
+    name="wheel_b_u2_link">
+    <inertial>
+      <origin
+        xyz="0 1.01831317358449E-15 0"
+        rpy="0 0 0" />
+      <mass
+        value="0.00633474502375147" />
+      <inertia
+        ixx="3.49692047784975E-07"
+        ixy="2.67702788086014E-23"
+        ixz="3.3800966561483E-23"
+        iyy="4.87269821554061E-07"
+        iyz="-2.29815353713067E-23"
+        izz="3.49692047784975E-07" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://xiaoqiang_udrf/meshes/wheel_b_u2_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://xiaoqiang_udrf/meshes/wheel_b_u2_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="wheel_b_u2_link_joint"
+    type="continuous">
+    <origin
+      xyz="-0.009 0 -0.018"
+      rpy="0 0 0" />
+    <parent
+      link="wheel_b_u1_link" />
+    <child
+      link="wheel_b_u2_link" />
+    <axis
+      xyz="0 -1 0" />
+  </joint>
+  
+  
+    <!-- 原有的材质设置（保留） -->
+  <gazebo reference="base_link">
+    <material>Gazebo/Gray</material>
+  </gazebo>
+  <gazebo reference="wheel_l_link">
+    <mu1>50.0</mu1>
+    <mu2>50.0</mu2>
+    <material>Gazebo/White</material>
+  </gazebo>
+  <gazebo reference="wheel_r_link">
+    <mu1>50.0</mu1>
+    <mu2>50.0</mu2>
+    <material>Gazebo/White</material>
+  </gazebo>
+</robot>

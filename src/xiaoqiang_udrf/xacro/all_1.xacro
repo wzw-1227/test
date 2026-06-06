@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<robot name="xiaoqiang" xmlns:xacro="http://wiki.ros.org/xacro"> 
+
+    <!-- <xacro:include filename="$(find xiaoqiang_udrf)/xacro/ct_1.xacro"/>  -->
+    <>
+    <xacro:include filename="$(find xiaoqiang_udrf)/xacro/IMU.xacro"/> 
+    <xacro:include filename="$(find xiaoqiang_udrf)/xacro/gazebo_1.xacro"/> 
+    <xacro:include filename="$(find xiaoqiang_udrf)/xacro/lidar.xacro"/> 
+    <!-- imu lidar-->
+    <joint name="imu_joint" type="fixed">
+        <parent link="base_link" />
+        <child link="imu" />
+        <origin xyz="0 0 0" rpy="0 0 0" />
+    </joint>
+    <joint name="lidar_joint" type="fixed">
+        <origin xyz="0 0 ${base_size_z/2 +laser_length/2}" rpy="0 0 0" />
+        <parent link="base_link" />
+        <child link="laser"/>
+    </joint>
+</robot>

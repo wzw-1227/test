@@ -1,0 +1,68 @@
+<?xml version="1.0"?>
+<robot name="xiaoqiang" xmlns:xacro="http://wiki.ros.org/xacro">
+
+  <xacro:property name="laser_length" value="0.05" /> <!-- 雷达长度 -->
+  <xacro:property name="laser_radius" value="0.03" /> <!-- 雷达半径 -->
+  <xacro:property name="laser_mass" value="1" /> <!-- 雷达质量 -->
+    <!-- 雷达关节以及link -->
+  <link name="laser">
+    <visual>
+        <geometry>
+            <cylinder radius="${laser_radius}" length="${laser_length}" />
+        </geometry>
+        <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0" />
+        <material name="white">
+            <color rgba="1 1 1 1"/>
+        </material>
+    </visual>
+    <!-- 碰撞属性 -->
+    <collision>
+        <origin xyz="0 0 0" rpy="0 0 0" />
+        <geometry>
+            <cylinder radius="${laser_radius}" length="${laser_length}" />
+        </geometry>
+    </collision>
+    <!-- 惯性属性 -->
+    <inertial>
+        <mass value="${laser_mass}"/>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <inertia ixx="${laser_mass*(3*laser_radius*laser_radius+laser_length*laser_length)/12}" ixy = "0" ixz = "0"
+            iyy="${laser_mass*(3*laser_radius*laser_radius+laser_length*laser_length)/12}" iyz = "0"
+            izz="${laser_mass*laser_radius*laser_radius/2}" />
+    </inertial>
+  </link>
+
+  <!-- 雷达 -->
+  <gazebo reference="laser">
+    <sensor type="ray" name="rplidar">
+      <pose>0 0 0 0 0 0</pose>
+      <visualize>true</visualize>
+      <update_rate>5.5</update_rate>
+      <ray>
+        <scan>
+          <horizontal>
+            <samples>360</samples>
+            <resolution>1</resolution>
+            <min_angle>-3</min_angle>
+            <max_angle>3</max_angle>
+          </horizontal>
+        </scan>
+        <range>
+          <min>0.10</min>
+          <max>30.0</max>
+          <resolution>0.01</resolution>
+        </range>
+        <noise>
+          <type>gaussian</type>
+          <mean>0.0</mean>
+          <stddev>0.01</stddev>
+        </noise>
+      </ray>
+      <plugin name="gazebo_rplidar" filename="libgazebo_ros_laser.so">
+        <topicName>/scan</topicName>
+        <frameName>laser</frameName>
+      </plugin>
+    </sensor>
+  </gazebo>
+
+</robot>

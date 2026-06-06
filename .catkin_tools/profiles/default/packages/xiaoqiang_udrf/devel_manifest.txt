@@ -1,0 +1,4 @@
+xiaoqiang_udrf
+/home/yang/wzw/ct_ws/devel/.private/xiaoqiang_udrf/share/xiaoqiang_udrf/cmake/xiaoqiang_udrfConfig.cmake /home/yang/wzw/ct_ws/devel/share/xiaoqiang_udrf/cmake/xiaoqiang_udrfConfig.cmake
+/home/yang/wzw/ct_ws/devel/.private/xiaoqiang_udrf/share/xiaoqiang_udrf/cmake/xiaoqiang_udrfConfig-version.cmake /home/yang/wzw/ct_ws/devel/share/xiaoqiang_udrf/cmake/xiaoqiang_udrfConfig-version.cmake
+/home/yang/wzw/ct_ws/devel/.private/xiaoqiang_udrf/lib/pkgconfig/xiaoqiang_udrf.pc /home/yang/wzw/ct_ws/devel/lib/pkgconfig/xiaoqiang_udrf.pc
